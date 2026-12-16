@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120A09">
+<title>胡桃 · 雪霁梅香</title>
+<meta name="description" content="胡桃角色展示页：官方角色故事与全部语音台词。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120A09'/%3E%3Cg fill='%23C8342C'%3E%3Ccircle cx='32' cy='17' r='9'/%3E%3Ccircle cx='46' cy='27' r='9'/%3E%3Ccircle cx='41' cy='44' r='9'/%3E%3Ccircle cx='23' cy='44' r='9'/%3E%3Ccircle cx='18' cy='27' r='9'/%3E%3C/g%3E%3Ccircle cx='32' cy='31' r='5.5' fill='%23F0C76A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#120A09; --ink-2:#190F0D; --ink-3:#231513;
+  --crimson:#B3261E; --verm:#E8482F;
+  --paper:#F3E5CB; --paper-2:#E6D2AC;
+  --gold:#E8B56A; --text:#F5E9DC; --muted:#B39688;
+  --line:rgba(232,181,106,.22);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --kai:"STKaiti","KaiTi","Kaiti SC","KaiTi_GB2312",var(--serif);
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:var(--serif);line-height:1.8;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom));
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,figure,blockquote{margin:0}
+
+/* ---------- 封面 ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0d0706}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero__scrim{position:absolute;inset:0;background:
+  linear-gradient(to bottom,rgba(18,10,9,.55) 0%,rgba(18,10,9,0) 26%,rgba(18,10,9,.1) 46%,rgba(18,10,9,.82) 72%,rgba(18,10,9,.99) 100%)}
+.hero__body{position:relative;width:100%;max-width:1080px;margin:0 auto;padding:96px 22px 40px}
+.hero__eyebrow{font-size:12px;letter-spacing:.34em;color:rgba(245,233,220,.78);margin-bottom:14px}
+.hero__title{display:flex;align-items:flex-end;gap:14px}
+.hero__name{font-family:var(--kai);font-weight:400;font-size:clamp(76px,23vw,168px);line-height:.92;letter-spacing:.06em;
+  color:#FFF4E6;text-shadow:0 0 34px rgba(232,72,47,.55),0 6px 26px rgba(0,0,0,.7)}
+.hero__alias{writing-mode:vertical-rl;letter-spacing:.32em;font-size:13px;color:var(--gold);
+  border:1px solid rgba(232,181,106,.6);padding:9px 6px 7px;margin-bottom:12px;background:rgba(18,10,9,.45)}
+.hero__en{margin-top:12px;font-size:13px;letter-spacing:.42em;color:rgba(245,233,220,.72)}
+.hero__quote{margin-top:18px;font-size:16px;color:#F7E7D2;max-width:30em}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:14px;letter-spacing:.12em;
+  border:1px solid rgba(232,181,106,.5);color:var(--gold);background:rgba(18,10,9,.5);text-decoration:none;transition:all .25s var(--ease)}
+.btn--solid{background:linear-gradient(135deg,var(--verm),var(--crimson));border-color:transparent;color:#FFF6EA}
+.btn:hover{transform:translateY(-1px);border-color:var(--gold)}
+.hero__scroll{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:rgba(245,233,220,.55);
+  display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+.hero__scroll i{width:1px;height:26px;background:linear-gradient(to bottom,var(--gold),transparent);animation:drip 2.2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 花瓣 */
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-8%;width:9px;height:13px;border-radius:60% 40% 55% 45%;
+  background:linear-gradient(135deg,#ff7b62,#b3261e);opacity:.5;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(-60px,112vh,0) rotate(520deg)}}
+
+/* ---------- 通用分区 ---------- */
+.sec{max-width:1080px;margin:0 auto;padding:64px 18px 8px}
+.sec__head{text-align:center;margin-bottom:22px}
+.sec__kicker{font-size:11px;letter-spacing:.42em;color:var(--gold);opacity:.85}
+.sec__title{margin-top:8px;font-family:var(--kai);font-weight:400;font-size:clamp(30px,8vw,44px);letter-spacing:.14em;color:#FFF2E2}
+.sec__sub{margin-top:8px;font-size:13px;color:var(--muted);letter-spacing:.06em}
+.sec__rule{width:54px;height:1px;margin:16px auto 0;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+
+/* ---------- 翻页卡片 ---------- */
+.deck{position:relative}
+.deck__viewport{overflow:hidden;border-radius:18px;transition:height .45s var(--ease)}
+.deck__track{display:flex;align-items:flex-start;transition:transform .6s var(--ease);will-change:transform}
+.deck__slide{flex:0 0 100%;min-width:100%;padding:0 1px}
+.deck__arrow{position:absolute;top:50%;z-index:3;width:46px;height:46px;margin-top:-23px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(18,10,9,.72);color:var(--gold);font-size:22px;line-height:1;
+  display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px);transition:all .25s var(--ease)}
+.deck__arrow:hover{background:var(--crimson);color:#fff;border-color:transparent}
+.deck__arrow--prev{left:-14px}
+.deck__arrow--next{right:-14px}
+.deck__nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+.deck__btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:var(--gold);font-size:18px;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;transition:all .25s var(--ease)}
+.deck__btn:hover{background:var(--crimson);color:#fff;border-color:transparent}
+.deck__count{min-width:78px;text-align:center;font-size:13px;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
+.deck__dots{display:flex;gap:7px;align-items:center}
+.deck__dots button{width:7px;height:7px;border-radius:50%;background:rgba(232,181,106,.28);transition:all .3s var(--ease)}
+.deck__dots button[aria-current="true"]{width:22px;border-radius:4px;background:var(--verm)}
+.deck__bar{flex:1;max-width:220px;height:2px;background:rgba(232,181,106,.2);border-radius:2px;overflow:hidden}
+.deck__bar i{display:block;height:100%;background:var(--verm);transition:width .45s var(--ease)}
+
+/* 纸卷故事卡 */
+.pcard{position:relative;min-height:420px;max-height:min(66vh,600px);display:flex;flex-direction:column;
+  padding:24px 20px 16px;border-radius:16px;color:#2B1914;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.5),transparent 60%),
+    linear-gradient(180deg,#F7ECD6,#E9D6B2);
+  box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 0 0 1px rgba(120,70,40,.16),inset 0 -18px 40px rgba(150,100,50,.14)}
+.pcard::before{content:"";position:absolute;inset:8px;border:1px solid rgba(160,90,50,.22);border-radius:10px;pointer-events:none}
+.pcard.has-more::after{content:"";position:absolute;left:9px;right:9px;bottom:38px;height:38px;pointer-events:none;
+  background:linear-gradient(to top,rgba(233,214,178,.98),rgba(233,214,178,0));border-radius:0 0 9px 9px}
+.pcard__head{position:relative;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-right:58px}
+.pcard__no{font-family:var(--kai);font-size:15px;color:#fff;background:var(--crimson);padding:3px 9px 2px;border-radius:4px;letter-spacing:.1em}
+.pcard__title{font-size:19px;font-weight:600;letter-spacing:.06em;color:#2B1914}
+.pcard__meta{font-size:12px;color:#8A6248;letter-spacing:.06em}
+.pcard__quote{margin-top:12px;padding-left:12px;border-left:3px solid var(--crimson);
+  font-family:var(--kai);font-size:16px;line-height:1.7;color:#7A1F18}
+.pcard__fig{margin-top:12px;border-radius:10px;overflow:hidden;flex:0 0 auto;max-height:150px}
+.pcard__fig img{width:100%;height:150px;object-fit:cover;object-position:50% 38%}
+.pcard__body{margin-top:12px;flex:1;overflow-y:auto;padding-right:6px;font-size:15.5px;line-height:1.95;color:#3B241C;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pcard__body p{margin:0 0 .9em;text-align:justify}
+.pcard__body p:last-child{margin-bottom:0}
+.pcard__body p.say{padding-left:12px;border-left:2px solid rgba(179,38,30,.45);color:#6E1D17}
+.pcard__body::-webkit-scrollbar{width:5px}
+.pcard__body::-webkit-scrollbar-thumb{background:rgba(150,90,50,.35);border-radius:3px}
+.pcard__foot{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#9A7559;letter-spacing:.1em}
+.pcard__seal{position:absolute;top:18px;right:18px;width:44px;height:44px;border:2px solid var(--crimson);border-radius:5px;
+  color:var(--crimson);font-family:var(--kai);font-size:13px;line-height:1.15;display:grid;place-items:center;text-align:center;
+  padding:2px;transform:rotate(4deg);opacity:.86;background:rgba(255,255,255,.25)}
+
+/* 台词卡 */
+.vcard{position:relative;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;
+  padding:24px 20px 20px;border-radius:16px;border:1px solid var(--line);
+  background:radial-gradient(130% 100% at 100% 0%,rgba(179,38,30,.34),transparent 58%),linear-gradient(165deg,#2B1311,#160B0A);
+  box-shadow:0 24px 56px rgba(0,0,0,.5)}
+.vcard__top{display:flex;align-items:center;gap:14px}
+.vcard__avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 56%;
+  border:2px solid rgba(232,181,106,.65);box-shadow:0 0 0 4px rgba(232,72,47,.16);flex:0 0 auto;background:#fff}
+.vcard__cat{font-size:11px;letter-spacing:.24em;color:var(--gold);opacity:.9}
+.vcard__title{margin-top:3px;font-size:17px;letter-spacing:.06em;color:#FFF1E1}
+.vcard__text{margin:20px 0;flex:1;display:flex;align-items:center;
+  font-family:var(--kai);font-size:clamp(20px,5.4vw,27px);line-height:1.75;color:#FFF4E8;letter-spacing:.03em}
+.vcard__text span{position:relative;display:block;width:100%}
+.vcard__text span::before{content:"「";color:var(--verm);margin-right:2px}
+.vcard__text span::after{content:"」";color:var(--verm);margin-left:2px}
+.vcard__foot{display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid rgba(232,181,106,.16)}
+.vbtn{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--verm),var(--crimson));color:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.vbtn:hover{transform:scale(1.06);box-shadow:0 0 0 6px rgba(232,72,47,.18)}
+.vbtn__ico{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.vbtn[data-state="playing"] .vbtn__ico{width:13px;height:14px;border:0;border-left:4px solid #fff;border-right:4px solid #fff;margin-left:0}
+.vbtn[disabled]{background:rgba(232,181,106,.16);cursor:default;transform:none;box-shadow:none}
+.vbtn[disabled] .vbtn__ico{border-color:transparent transparent transparent rgba(245,233,220,.4)}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:26px;overflow:hidden}
+.wave i{flex:1;max-width:4px;height:22%;border-radius:2px;background:linear-gradient(to top,#ff7b62,#ffd0a8);opacity:.42;transition:opacity .3s}
+.vcard.is-playing .wave i{opacity:.95;animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{0%{height:18%}100%{height:96%}}
+.vcard__idx{font-size:12px;color:var(--muted);letter-spacing:.1em;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.vcard__note{font-size:12px;color:var(--muted)}
+
+/* 分类 */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 14px;border-radius:999px;font-size:13px;letter-spacing:.08em;white-space:nowrap;
+  border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02);transition:all .25s var(--ease)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--verm),var(--crimson));border-color:transparent;color:#FFF6EA}
+
+/* 台词目录 */
+.idx{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.idx summary{list-style:none;cursor:pointer;padding:14px 18px;font-size:14px;letter-spacing:.12em;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+.idx summary::-webkit-details-marker{display:none}
+.idx summary::after{content:"＋";font-size:16px;opacity:.8}
+.idx[open] summary::after{content:"－"}
+.idx__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:0 12px 14px;max-height:340px;overflow-y:auto}
+.idx__grid button{text-align:left;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.5;color:var(--muted);
+  border:1px solid transparent;transition:all .2s}
+.idx__grid button:hover{color:#FFF1E1;border-color:var(--line);background:rgba(232,72,47,.1)}
+.idx__grid button[aria-current="true"]{color:#FFF6EA;background:rgba(232,72,47,.22);border-color:rgba(232,72,47,.5)}
+.idx__grid button b{display:block;font-weight:400;font-size:11px;color:rgba(232,181,106,.75);letter-spacing:.08em}
+
+/* ---------- 图册 ---------- */
+.gal{column-count:2;column-gap:10px}
+.gal__item{position:relative;break-inside:avoid;margin:0 0 10px;border-radius:12px;overflow:hidden;cursor:zoom-in;
+  border:1px solid rgba(232,181,106,.14);background:#0d0706}
+.gal__item img{width:100%;height:auto;transition:transform .7s var(--ease)}
+.gal__item:hover img{transform:scale(1.04)}
+.gal__item figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;letter-spacing:.12em;color:#FFF1E1;
+  background:rgba(18,10,9,.6);padding:2px 7px;border-radius:999px;backdrop-filter:blur(4px)}
+.gal__note{margin-top:14px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.06em}
+
+/* ---------- 横幅 ---------- */
+.band{position:relative;margin-top:56px;height:min(52vw,340px);min-height:190px;overflow:hidden;display:grid;place-items:center}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.band__scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,10,9,.85),rgba(18,10,9,.3) 38%,rgba(18,10,9,.3) 62%,rgba(18,10,9,.9))}
+.band__q{position:relative;padding:0 26px;text-align:center;font-family:var(--kai);font-size:clamp(19px,5vw,30px);letter-spacing:.1em;color:#FFF4E8;
+  text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.band__q small{display:block;margin-top:10px;font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:var(--gold)}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:64px;padding:44px 20px 30px;text-align:center;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(179,38,30,.12))}
+.foot__mark{font-family:var(--kai);font-size:30px;letter-spacing:.3em;color:#FFF1E1;padding-left:.3em}
+.foot__seal{width:52px;height:52px;margin:16px auto 0;border:2px solid var(--crimson);border-radius:6px;color:var(--crimson);
+  font-family:var(--kai);font-size:15px;line-height:1.15;display:grid;place-items:center;transform:rotate(-3deg)}
+.foot__line{margin-top:16px;font-size:14px;color:#F0DCC6}
+.foot__nfc{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.foot__nfc svg{width:14px;height:14px}
+.foot__copy{margin-top:16px;font-size:11px;color:#8C6A5C;letter-spacing:.05em;line-height:1.9;text-wrap:balance}
+
+/* ---------- 底部导航 ---------- */
+.tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:20;
+  width:max-content;max-width:calc(100vw - 20px);
+  display:flex;gap:4px;padding:5px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(18,10,9,.86);backdrop-filter:blur(10px);transition:transform .45s var(--ease);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tabbar.is-on{transform:translate(-50%,0)}
+.tabbar a{padding:8px 16px;border-radius:999px;font-size:13px;letter-spacing:.12em;color:var(--muted);text-decoration:none;
+  white-space:nowrap;transition:all .25s}
+.tabbar a[aria-current="true"]{background:linear-gradient(135deg,var(--verm),var(--crimson));color:#FFF6EA}
+
+/* ---------- 灯箱 ---------- */
+.lb{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,4,4,.94);backdrop-filter:blur(6px)}
+.lb[hidden]{display:none}
+.lb__img{max-width:94vw;max-height:82vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.7);transition:opacity .25s}
+.lb__btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(18,10,9,.7);color:var(--gold);font-size:22px;display:grid;place-items:center}
+.lb__btn--prev{left:12px}
+.lb__btn--next{right:12px}
+.lb__close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(18,10,9,.7);color:var(--gold);font-size:20px}
+.lb__cap{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+
+/* ---------- 进场 ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:719px){.hero__scroll{display:none}}
+@media (min-width:720px){
+  .sec{padding:84px 28px 10px}
+  .pcard{padding:32px 34px 20px;min-height:460px;max-height:min(72vh,620px)}
+  .pcard__body{font-size:16.5px}
+  .pcard__fig{max-height:190px}
+  .pcard__fig img{height:190px}
+  .vcard{padding:32px 34px 26px;min-height:360px}
+  .gal{column-count:3;column-gap:14px}
+  .gal__item{margin-bottom:14px}
+  .hero__body{padding:120px 40px 56px}
+}
+@media (min-width:1040px){
+  .deck__arrow{display:inline-flex}
+  .deck__arrow--prev{left:-30px}
+  .deck__arrow--next{right:-30px}
+  [data-deck="story"]{max-width:860px;margin:0 auto}
+  .gal{column-count:4}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <img class="hero__img" src="assets/img/cover.jpg" alt="胡桃立绘">
+  <div class="hero__scrim"></div>
+  <div class="petals" aria-hidden="true"></div>
+  <div class="hero__body">
+    <p class="hero__eyebrow">原神 · 璃月 · 往生堂第七十七代堂主</p>
+    <div class="hero__title">
+      <h1 class="hero__name">胡桃</h1>
+      <span class="hero__alias">雪霁梅香</span>
+    </div>
+    <p class="hero__en">HU TAO</p>
+    <p class="hero__quote">「往生堂第七十七代堂主就是胡桃我啦！」</p>
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#story">读她的故事</a>
+      <a class="btn" href="#voice">听她说话</a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</header>
+
+<main>
+  <section class="sec reveal" id="story">
+    <div class="sec__head">
+      <p class="sec__kicker">CHARACTER STORY</p>
+      <h2 class="sec__title">她的故事</h2>
+      <p class="sec__sub">游戏内角色面板 · 全部故事条目</p>
+      <div class="sec__rule"></div>
+    </div>
+    <div class="deck" data-deck="story" tabindex="0" aria-label="角色故事卡片，可左右翻页">
+      <button class="deck__arrow deck__arrow--prev" data-dir="-1" aria-label="上一则">‹</button>
+      <div class="deck__viewport"><div class="deck__track"></div></div>
+      <button class="deck__arrow deck__arrow--next" data-dir="1" aria-label="下一则">›</button>
+      <div class="deck__nav">
+        <button class="deck__btn" data-dir="-1" aria-label="上一则">‹</button>
+        <div class="deck__dots"></div>
+        <span class="deck__count"></span>
+        <button class="deck__btn" data-dir="1" aria-label="下一则">›</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band reveal" aria-label="横幅">
+    <img src="assets/img/sunset.jpg" alt="" loading="lazy">
+    <div class="band__scrim"></div>
+    <blockquote class="band__q">「阴阳有序，命运无常。」<small>想要了解胡桃 · 其五</small></blockquote>
+  </section>
+
+  <section class="sec reveal" id="voice">
+    <div class="sec__head">
+      <p class="sec__kicker">VOICE LINES</p>
+      <h2 class="sec__title">听她说</h2>
+      <p class="sec__sub">游戏内全部语音台词 · 共 <span id="voiceTotal">77</span> 句</p>
+      <div class="sec__rule"></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="台词分类"></div>
+    <div class="deck" data-deck="voice" tabindex="0" aria-label="台词卡片，可左右翻页">
+      <button class="deck__arrow deck__arrow--prev" data-dir="-1" aria-label="上一句">‹</button>
+      <div class="deck__viewport"><div class="deck__track"></div></div>
+      <button class="deck__arrow deck__arrow--next" data-dir="1" aria-label="下一句">›</button>
+      <div class="deck__nav">
+        <button class="deck__btn" data-dir="-1" aria-label="上一句">‹</button>
+        <div class="deck__bar"><i></i></div>
+        <span class="deck__count"></span>
+        <button class="deck__btn" data-dir="1" aria-label="下一句">›</button>
+      </div>
+    </div>
+    <details class="idx" id="idx">
+      <summary>全部台词目录</summary>
+      <div class="idx__grid" id="idxGrid"></div>
+    </details>
+  </section>
+
+  <section class="band reveal" aria-label="横幅">
+    <img src="assets/img/fridge.jpg" alt="" loading="lazy">
+    <div class="band__scrim"></div>
+    <blockquote class="band__q">「无所事事比死亡可怕多了。」<small>胡桃的烦恼</small></blockquote>
+  </section>
+
+  <section class="sec reveal" id="gallery">
+    <div class="sec__head">
+      <p class="sec__kicker">GALLERY</p>
+      <h2 class="sec__title">图册</h2>
+      <p class="sec__sub">点开可放大 · 左右滑动切换</p>
+      <div class="sec__rule"></div>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="gal__note">图册为个人收藏素材，仅供自用展示</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__mark">雪霁梅香</p>
+  <div class="foot__seal">往生堂</div>
+  <p class="foot__line">「受人之托，忠人之事。」</p>
+  <div class="foot__nfc">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8a6 6 0 0 0 0 8M9 5.5a9.5 9.5 0 0 0 0 13M12 3a13 13 0 0 0 0 18"/><circle cx="17.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+    <span>SCANNED VIA NFC TAG</span>
+  </div>
+  <p class="foot__copy">同人自用展示页 · 非官方 · 《原神》角色、故事与语音版权归米哈游所有</p>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="页面导航">
+  <a href="#story">故事</a>
+  <a href="#voice">台词</a>
+  <a href="#gallery">图册</a>
+</nav>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb__close" aria-label="关闭">✕</button>
+  <button class="lb__btn lb__btn--prev" aria-label="上一张">‹</button>
+  <img class="lb__img" id="lbImg" alt="">
+  <button class="lb__btn lb__btn--next" aria-label="下一张">›</button>
+  <p class="lb__cap" id="lbCap"></p>
+</div>
+
+<script>
+var STORIES = [{"no":"序","title":"角色详细","meta":"角色面板 · 基础档案","quote":"唯有葬礼上亲自带领仪倌队伍走过繁灯落尽的街道时，她才会表现出凝重、肃穆的一面。","img":"","tag":"1 / 8","body":["往生堂第七十七代堂主，掌管堂中事务的少女。身居堂主之位，却没有半分架子。她的鬼点子，比瑶光滩上的海砂都多。她的脑袋里装着无数奇思妙想，叫旁人惊讶不已。","平日里，胡桃俨然是个贪玩孩子，一有闲功夫便四处乱逛，被邻里看作甩手掌柜。唯有葬礼上亲自带领仪倌队伍走过繁灯落尽的街道时，她才会表现出凝重、肃穆的一面。"]},{"no":"壹","title":"角色故事 · 其一","meta":"好感 2 级解锁","quote":"丧葬白事，乃是凡人最后的体面。","img":"","tag":"2 / 8","body":["丧葬白事，乃是凡人最后的体面。而璃月「往生堂」，堪称人生画卷的终笔者。传统葬仪门道繁多——停灵守灵，落葬之法，牌位器具…以上种种环节都有着严苛的规矩。","无论逝者出身贵贱，财富多寡，都要给他们置办一场合乎身份的葬礼。这便是往生堂的待客之道。如此重要的机构，它的执掌者理应学识渊博、行事慎重。","然而，七十七代堂主的重任，却落到了胡桃这个小姑娘肩上。胡桃此人在璃月颇有些名气。谈起她来，邻里街坊总是一言难尽。","人们盛赞她聪明伶俐，却也忌惮她满腔奇思。她的鬼点子，已经到了异想天开的地步。","三岁倒立背书，通读卷藏名篇，六岁择日逃学，潜进棺材酣睡，八岁常驻堂中，研习丧葬礼数…无论怎么看，胡桃都与「稳重」一词不沾边。","十多岁时，胡桃初次执掌大仪，操办葬礼。堂下各位仪信与客卿的心，全都悬在了绝云间的峭壁上。"]},{"no":"贰","title":"角色故事 · 其二","meta":"好感 3 级解锁","quote":"咱们往生堂啊，收活人的钱，送死人上路，肩负双倍的责任，须让阴阳两界的人满意。","img":"","tag":"3 / 8","body":["好在胡桃对生意尤为重视，从不轻慢。","「咱们往生堂啊，收活人的钱，送死人上路，肩负双倍的责任，须让阴阳两界的人满意。」","说起堂里规矩，胡桃总是头头是道。每到白天闭门停业，胡桃便邀请各路博学客卿来为年轻仪倌们说书讲学。","「葬仪传统是一门大学问，不可依赖印象和习惯。」","诸位讲师中，钟离先生最受敬仰。他的讲学成效显著，大大提升了往生堂仪倌的素养。即使胡桃常常调侃钟离的古板作风，他仍是最受胡桃信赖之人。","此外，胡桃也要求仪倌们重视客户需求，不应拘泥于某种特定丧葬形式。","「客人们各有要求，有些想让逝者走得清净，有些追求热闹喜丧，还有些富贵人家，下葬只讲求一个排场。我们做什么、如何做，理应取决于他们要什么。」","胡桃主掌事务后，往生堂经营稳定，施礼得当，甚至令不少忌讳白事的璃月居民对丧葬一事有所改观。话虽如此，仪倌们受训时，胡桃倒是另有去处，一溜烟便跑得没影。","这位堂主的兴趣爱好极富个人特色，又很难说是否太有闲情。月下码头，山间危楼，最高处那个背手而立出口成诗的身影必定是胡桃。","她酷爱在夜晚闲逛，只要兴致来了，无论身处何处，总会情不自禁地赋诗一首。而途经华光林山间歇脚亭的商贾，或许会有幸见到一位独坐桌边自娱自乐的神秘少女。","四个人才能组成的牌局，胡桃自己和自己都能玩得停不下来。至于其中乐趣…唯有她自己知道。"]},{"no":"叁","title":"角色故事 · 其三","meta":"好感 4 级解锁","quote":"让人快活的小动物，自然就是宠物。","img":"assets/img/cat.jpg","tag":"4 / 8","body":["总务司门口立着两尊栩栩如生的石狮子，此乃威严之象征。路过的胡桃却不这么想。她仔细端详了石狮子好一会儿，显示若有所思，随即开怀大笑，用力拍打它们的前爪。","之后，胡桃便不时前来，摸着石狮子的脑袋念念有词。她不光跟它们聊天，还给它们起了名字，左边的叫大咪，右边的叫二咪。","甚至左手拎一桶温水，右手提着大毛刷，跑来给石狮子洗澡。动作细致，态度认真，完全是将石狮子当成了宠物。","新月轩门前有只三花猫，吃的是璃月百家饭。这天恰好有附近居民来逗猫，与不远外的胡桃相映成趣。","面对旁人困惑的目光，胡桃理直气壮「你家花猫可爱， 我的大咪二咪怎么就不可爱了？大咪二咪的毛随说硬了些，不也是毛茸茸的嘛！让人快活的小动物，自然就是宠物。若论威风，什么猫都不是大咪二咪的对手！」","一番解释，愈发令人不解。总务司的卫兵更是多次被胡桃惊吓。午夜，门前总有轻轻的脚步声。本以为是窃贼偷上了官家，却不料门后是个与石狮子玩耍的年轻少女。","而等到大家好不容易习惯了这件怪事，胡桃反倒没了影子。卫兵们有些苦恼——没了胡桃，就得轮到他们来清扫石狮子了。","为此他们蹲守多日，总算等到胡桃路过。问及为何不再来访，得到的答案更是匪夷所思：「大咪二咪长大独立，不再需要我的照顾啦！现在我啊，忙着与神像谈论人生呢！」"]},{"no":"肆","title":"角色故事 · 其四","meta":"好感 5 级解锁","quote":"送七七入土，不只是替她个人着想，更要平衡阴阳秩序。","img":"","tag":"5 / 8","body":["相识不久后，胡桃就单方面将七七视为挚友，要亲手埋葬七七。胡桃多次作案，算准阴时阴刻将七七掳走，企图将她按流程火化后塞进城郊预置的墓冢。","若非不卜卢的白术及时截停，她真能得手。每次白术赶到，七七都已被套在袋中，只剩一颗小脑袋露在外面，疑惑地看着胡桃奋力挖掘焚烧用的坑。","事后，胡桃更是给七七写下赔罪信，信中多次感慨自己下手太慢，没能让七七入土为安，为此深表歉意。在胡桃看来，七七早已逝去，被囚浮世不得解脱，是至苦的受难者。","而白术结识七七后，追求长生不老的念头愈发强烈。对此等忤逆生死戒律的观念，胡桃实难苟同。送七七入土，不只是替她个人着想，更要平衡阴阳秩序。","但七七决不答应。七七害怕死亡，讨厌胡桃。周旋过程实在漫长，期间七七甚至能灵光一现，回忆起自己应在哪些时段隐蔽，以免被胡桃逮住。","或许是这份求生的努力触动了胡桃，她一反常态，认真调查了七七的往事。意外的事故、仙家的玄机…种种巧合，让胡桃举棋不定。","七七那么想要活着，自然不能硬埋。既然如此，便只能将她当成千载难逢的例外。自那以后，胡桃对七七的态度大有转变。从拎起便走，改成了嘘寒问暖。","只可惜，胡桃早已成了七七心中一大瘟神。想请七七既往不咎，怕是还得耗上好多些年。"]},{"no":"伍","title":"角色故事 · 其五","meta":"好感 6 级解锁","quote":"胡来中自有深意，嘿，古怪里还透着韵律，易懂易读，比寻常诗词还要朗朗上口。","img":"","tag":"6 / 8","body":["胡桃最出名的并非她的堂主身份，而是她的另一大成就：诗歌创作。","她自称「小巷派暗黑诗人」，每当上街闲逛，打油诗便脱口而出，拦都拦不住。《丘丘谣》是胡桃最为出名的作品。不只得港口居民喜爱，远至轻策庄都有孩子传唱。","爱好者与评书人为《丘丘谣》简单而深邃的创作风格所震惊，奔赴万文集舍寻觅这位大诗人的作品，但很可惜，胡桃的诗集《瑞月闲话》与《柴米油盐》均尚未发行。","日日泡在书店的行秋也想一睹奇人尊容，特意择良辰吉日携礼登门拜访。","二人一拍即合，到往生堂中庭即兴赋诗，切磋技艺。对上行秋对仗工整的传统诗句，胡桃总能用巧思与怪词还以颜色。","胡来中自有深意，嘿，古怪里还透着韵律，易懂易读，比寻常诗词还要朗朗上口。真可谓乱拳打死老师傅，直叫行秋哭笑不得。","最终，赛诗会在友好的氛围中落幕。自此，两人便成了诗友，一有闲暇便相约吟诗。次数多了，甚至连重云也被拉来担当评委。三人的欢声笑语如秋叶一般，洒满街头巷尾。","这些切磋的诗句，也被旁听者记录下来。若在街头听见上句严肃下句俏皮的怪异顺口溜，八成是胡桃与行秋对出的奇诗。"]},{"no":"陆","title":"乾坤泰卦帽","meta":"好感 4 级解锁","quote":"这帽子有法力，正阳克邪，保平安！","img":"","tag":"7 / 8","body":["帽子的材质偏硬，正面饰有往生堂的徽记。据说，此帽由七十五代堂主传承给胡桃。但那位堂主体格壮硕，脑袋比胡桃大了两圈不止。","最终还是胡桃花费一天一夜，亲手拆补，将旧帽子改成了自己的尺寸，逢人便说：这帽子有法力，正阳克邪，保平安！仪倌们听罢一笑置之。不过，第七十七代堂主对帽子的珍爱是有目共睹。","哪怕夜里风大雨大，晚归的胡桃惹了一身污浊，也会力保帽子一尘不染。帽子侧边的梅花，则摘自胡桃亲手栽种的梅树。","制法如下：取鲜花风干、刷色、过油，巧笔勾勒后晾晒三日，可成玲珑饰物。触手如柔雾，闻之有幽香。"]},{"no":"柒","title":"神之眼","meta":"好感 6 级解锁","quote":"生于生时，亡于亡刻。遵从自心，尽人之事。","img":"","tag":"8 / 8","body":["一切还得从胡桃爷爷的葬礼说起。葬礼十天前，胡老在家中病逝。往生堂为这位第七十五代堂主举办了规格极高的葬礼，全程依老爷子遗嘱安排，由胡桃主理。","年仅十三岁、还没成为堂主的胡桃只凭一人打点所有事务，却能做到事事考究，令仪倌们满意。","葬礼过后，年仅十三岁的胡桃背上行囊，趁夜色偷溜出门。她孤身一人，行囊中只有干粮、水和照明工具。但她要去的，是天下罕有的神秘之境。","从无妄坡一直向前，便能抵达「边界」。这是生与死的分割线，由往生堂世代管理的机密之地。相传，人们能在那里见到去世的亲属与心愿未竟的亡魂。胡桃赶往此地，便是想趁爷爷彻底远去前再见他一面。","如此马不停蹄整整两日，成功来到边界的胡桃却没能寻到爷爷。往来幽魂无数，或行色匆匆，或神色怨憎，没有一人与爷爷相似。","她等了一整日，困得昏睡过去。醒来时夜深露重，四周只有几条落单亡魂拍着手掌笑话她：","「傻姑娘，老胡头哪会在这儿啊？怕是异想天开，才到这儿来寻你家的人！」","不信邪的胡桃等了又等。日复一日…干粮逐日减少，饮水几乎见底，爷爷始终没有出现。最终等来的，却是一名从未谋面的老妇人。","矮小的妇人见胡桃困倦难当，笑道： 「你这顽固模样，倒是像极了老胡头。只可惜，往生堂历代堂主绝不会在此徘徊。你家祖祖辈辈都是坦率地活，坦率地走。所以回去吧——回到你原本的地方。」","神秘的老妇人拜别胡桃，越过边界向深处走去。胡桃望着那瘦小的背影隐没在远方，疑惑之余竟有一丝释怀之感。她终于相信：爷爷迟迟没有露面，是早已越过边界，去了应至之地。爷爷一生磊落，身后并无憾事，自己又何必将他的离开视为一种遗憾？","便一笑置之，踏上了归途。来时月色幽远，回程时已晨光大作。胡桃走在路上，回想起爷爷从前常说的话——「生于生时，亡于亡刻。遵从自心，尽人之事。」","到家时逢正午，胡桃翻墙入后院，钻进卧房整理行囊。水食耗尽、掏得空空的背包中，不知何时，悄然多了一枚流光溢彩的「神之眼」。","作为极少数敢在「边界」逗留的生者，胡桃作为或许打动了某位不可言说的神明。她因而获得高天的馈赠…极致的力量之证。"]}];
+var VOICES = [{"id":"v1","title":"初次见面…","text":"唷，找本堂主有何贵干呀？嗯？你不知道吗，往生堂第七十七代堂主就是胡桃我啦！嘶，不过瞧你的模样，容光焕发，身体健康，嗯…想必是为了工作以外的事来找我，对吧？","cat":"问候","audio":"assets/voice/01.mp3"},{"id":"v2","title":"闲聊·往生堂","text":"不如去我那儿喝杯茶？嘿~","cat":"闲聊","audio":"assets/voice/02.mp3"},{"id":"v3","title":"闲聊·客户","text":"一个客户，两个客户，三个客户…","cat":"闲聊","audio":"assets/voice/03.mp3"},{"id":"v4","title":"闲聊·偷懒","text":"咳咳…太阳出来我晒太阳，月亮出来我晒月亮咯~","cat":"闲聊","audio":"assets/voice/04.mp3"},{"id":"v5","title":"下雨的时候…","text":"哎呀…麻烦喽。","cat":"天气","audio":"assets/voice/05.mp3"},{"id":"v6","title":"打雷的时候…","text":"打雷啦，起身啦。","cat":"天气","audio":"assets/voice/06.mp3"},{"id":"v7","title":"下雪的时候…","text":"哇，是雪！","cat":"天气","audio":"assets/voice/07.mp3"},{"id":"v8","title":"起风的时候…","text":"嗯，真舒服。","cat":"天气","audio":"assets/voice/08.mp3"},{"id":"v9","title":"刮大风了…","text":"欸？…唉，帽子都要吹飞了。","cat":"天气","audio":"assets/voice/09.mp3"},{"id":"v10","title":"早上好…","text":"嗯~早起身体好，晚睡人会飘。","cat":"问候","audio":"assets/voice/10.mp3"},{"id":"v11","title":"中午好…","text":"哟！中午好呀，吃了吗？","cat":"问候","audio":"assets/voice/11.mp3"},{"id":"v12","title":"晚上好…","text":"嘻嘻，月亮出来喽~咱也出门吧。","cat":"问候","audio":"assets/voice/12.mp3"},{"id":"v13","title":"晚安…","text":"哦，困了吗？那你好好休息，我一个人四处转转。","cat":"问候","audio":"assets/voice/13.mp3"},{"id":"v14","title":"关于胡桃自己·名字","text":"胡桃的胡是胡吃海喝的胡，胡桃的桃却不是淘气的淘！嘿嘿…不、不好笑吗？","cat":"关于自己","audio":"assets/voice/14.mp3"},{"id":"v15","title":"关于胡桃自己·拿手好戏","text":"变个戏法给你看，瞧好了哦…火！然后…嚯！火蝴蝶！呼，飞啦——哈哈。","cat":"关于自己","audio":"assets/voice/15.mp3"},{"id":"v16","title":"关于我们·好奇心","text":"你到处旅行，一定见多识广。有空也给我讲讲你自己的故事吧。","cat":"关于我们","audio":"assets/voice/16.mp3"},{"id":"v17","title":"关于我们·夜晚","text":"白天你尽管到处跑，晚上可得小心点。我不在的时候，务必谨慎行动。","cat":"关于我们","audio":"assets/voice/17.mp3"},{"id":"v18","title":"关于我们·帮手","text":"需要帮手吗？需要帮手吗？我来啦！若你需要帮助，胡桃我定当全力以赴，绝不推辞。","cat":"关于我们","audio":"assets/voice/18.mp3"},{"id":"v19","title":"关于我们·战斗","text":"战斗是件麻烦事，对我来说，它不是目的而是手段。用手段来达到目的，用战斗来维护不愿让步的东西。就这方面而言，我和你是一样的。","cat":"关于我们","audio":"assets/voice/19.mp3"},{"id":"v20","title":"关于「神之眼」…","text":"「神之眼」…「神之眼」？唔，这东西，随缘就好。","cat":"闲聊","audio":"assets/voice/20.mp3"},{"id":"v21","title":"有什么想要分享…","text":"受人之托，忠人之事。我们往生堂性质特殊，肩负着双倍责任，所以，一定要让两个世界的人都满意才行。","cat":"闲聊","audio":"assets/voice/21.mp3"},{"id":"v22","title":"感兴趣的见闻…","text":"有些花草只长在阴气重月光多的地方，你见过吗？没有？那下次带你见识见识。","cat":"闲聊","audio":"assets/voice/22.mp3"},{"id":"v23","title":"关于钟离…","text":"钟离长得那么年轻，性格倒像是个老古董，什么都懂，却什么都不关心，他该不会…？嘻嘻…唉，算了，随他去吧。","cat":"关于同伴","audio":"assets/voice/23.mp3"},{"id":"v24","title":"关于七七…","text":"看到七七了吗？快告诉我她在哪，我要把她藏起来，嘿！","cat":"关于同伴","audio":"assets/voice/24.mp3"},{"id":"v25","title":"关于白术…","text":"白术？哼，麻烦的家伙。","cat":"关于同伴","audio":"assets/voice/25.mp3"},{"id":"v26","title":"关于凝光…","text":"天权凝光，富甲一方；明眸善睐，桃羞杏让；目达耳通，百了千当！","cat":"关于同伴","audio":"assets/voice/26.mp3"},{"id":"v27","title":"关于北斗…","text":"北斗姐可是璃月名人，她不认识我没关系，我认识她就行。啊~真想和她交个朋友啊。","cat":"关于同伴","audio":"assets/voice/27.mp3"},{"id":"v28","title":"关于行秋…","text":"听说行秋少爷在写书？话本还是怪谈呢？好想把平日遇见的杂事说给他听，写成书一定很好看吧。","cat":"关于同伴","audio":"assets/voice/28.mp3"},{"id":"v29","title":"关于重云…","text":"纯阳正气，阴阳合一？啧啧，嘶…没想到世上真有这种体质的人。","cat":"关于同伴","audio":"assets/voice/29.mp3"},{"id":"v30","title":"关于魈…","text":"仙家的事，我怎么知道？哎呀呀，天机不可泄露。你就别问我啦。","cat":"关于同伴","audio":"assets/voice/30.mp3"},{"id":"v31","title":"关于刻晴…","text":"「玉衡」刻晴啊，嘶…是个很难打交道的人呢。嘿嘿，瞧那一本正经的样子，真想逗逗她。哎呦，她应该不会用剑敲我头吧？不会的吧？","cat":"关于同伴","audio":"assets/voice/31.mp3"},{"id":"v32","title":"关于香菱…","text":"香菱可好玩了，一碰就跳，特别容易被唬住。做我们这行，最喜欢这种人喽。不过也得注意分寸，毕竟，锅巴会替香菱出头呢。","cat":"关于同伴","audio":"assets/voice/32.mp3"},{"id":"v33","title":"关于云堇…","text":"云堇她在正式场合很优雅，私底下却非常容易亲近哦！上次我跟她打了个赌，输的人要用自己习惯的唱法唱对方填的词。哎呀呀，戏腔版的丘丘谣，你真该听一次！","cat":"关于同伴","audio":"assets/voice/33.mp3"},{"id":"v34","title":"关于申鹤…","text":"她可真是个有意思的人呐，跟别人都不一样。你说，要是我从现在开始天天吃仙草、喝山露，会不会也变成她那么不染红尘的样子？嘿嘿…","cat":"关于同伴","audio":"assets/voice/34.mp3"},{"id":"v35","title":"关于蓝砚…","text":"蓝姑娘啊…她实力不俗，可不仅仅是「皮毛」这么简单。奇门秘术可真了不得，病气死气都被搬走啦。哎呀，可谓是——世风日上，身强力壮，往生堂的生意越来越难做喽。","cat":"关于同伴","audio":"assets/voice/35.mp3"},{"id":"v36","title":"想要了解胡桃·其一","text":"大丘丘病了，二丘丘瞧；三丘丘采药，四丘丘熬；五丘丘死了，六丘丘抬~欸…呼。","cat":"关于自己","audio":"assets/voice/36.mp3"},{"id":"v37","title":"想要了解胡桃·其二","text":"小巷派暗黑打油诗人，正是本人！","cat":"关于自己","audio":"assets/voice/37.mp3"},{"id":"v38","title":"想要了解胡桃·其三","text":"若要我说，往生堂的工作既不困难也不可怕，只是麻烦而已。可惜旁人理解不了，见到咱们夜里出工，总是有些惧怕。唉，是他们不懂啊。","cat":"关于自己","audio":"assets/voice/38.mp3"},{"id":"v39","title":"想要了解胡桃·其四","text":"我是「往生堂」第七十七代堂主，我爷爷是第七十五代。我经手的第一份工作，就是替爷爷办葬礼。是不是很意外啊？哎呀，不知不觉就在这行做了好些年，时间过得可真快。","cat":"关于自己","audio":"assets/voice/39.mp3"},{"id":"v40","title":"想要了解胡桃·其五","text":"阴阳有序，命运无常。死亡难以预测，却也有它的规矩。记住了，无论何时何地，无论有何原因，人都不该轻易挑衅「死」之一事。唯有认识它、尊重它，才能明白活着的价值。","cat":"关于自己","audio":"assets/voice/40.mp3"},{"id":"v41","title":"胡桃的爱好…","text":"天清海阔，皓月凌空，此情此景，正适合作诗一首。","cat":"关于自己","audio":"assets/voice/41.mp3"},{"id":"v42","title":"胡桃的烦恼…","text":"唉…真想找些新乐子，无所事事比死亡可怕多了。","cat":"关于自己","audio":"assets/voice/42.mp3"},{"id":"v43","title":"喜欢的食物…","text":"♪啦啦啦啦~吃水煮鱼配虾饺啦~","cat":"关于自己","audio":"assets/voice/43.mp3"},{"id":"v44","title":"讨厌的食物…","text":"清心炒史莱姆凝液…呕…这是香菱对我的复仇吗？","cat":"关于自己","audio":"assets/voice/44.mp3"},{"id":"v45","title":"收到赠礼·其一","text":"甚好甚好。本堂主现在就来为这道菜肴题诗一首——","cat":"成长","audio":"assets/voice/45.mp3"},{"id":"v46","title":"收到赠礼·其二","text":"真不用我来帮忙吗？做一道送一道哦！","cat":"成长","audio":"assets/voice/46.mp3"},{"id":"v47","title":"收到赠礼·其三","text":"噫…这是什么东西呀？","cat":"成长","audio":"assets/voice/47.mp3"},{"id":"v48","title":"生日…","text":"今夜天星璀璨，月相壮丽，想必是个好日子。嘶，待我一算…嗯~我知道我知道，是你的生辰！哎呀，真是个好日子。","cat":"成长","audio":"assets/voice/48.mp3"},{"id":"v49","title":"突破的感受·起","text":"哦呀？哦呀呀？","cat":"成长","audio":"assets/voice/49.mp3"},{"id":"v50","title":"突破的感受·承","text":"嗯~真不错，谢啦。","cat":"成长","audio":"assets/voice/50.mp3"},{"id":"v51","title":"突破的感受·转","text":"没想到没想到，胡桃我现在力如泉涌，心似雄鹰，非常有自信哦。","cat":"成长","audio":"assets/voice/51.mp3"},{"id":"v52","title":"突破的感受·合","text":"力量若达到极限，接着考验的便是人心。多亏了你，我才能来到这片未曾踏足的领域。在这里，心和灵魂就像一片云彩…生老病死，天地万象，尽在吾辈。","cat":"成长","audio":"assets/voice/52.mp3"},{"id":"v53","title":"元素战技·其一","text":"喝!","cat":"战斗","audio":"assets/voice/53.mp3"},{"id":"v54","title":"元素战技·其二","text":"起！","cat":"战斗","audio":"assets/voice/54.mp3"},{"id":"v55","title":"元素战技·其三","text":"散!","cat":"战斗","audio":"assets/voice/55.mp3"},{"id":"v56","title":"元素爆发·其一","text":"吃饱喝饱，一路走好！","cat":"战斗","audio":"assets/voice/56.mp3"},{"id":"v57","title":"元素爆发·其二","text":"再会啦！","cat":"战斗","audio":"assets/voice/57.mp3"},{"id":"v58","title":"元素爆发·其三","text":"蝶火燎原！","cat":"战斗","audio":"assets/voice/58.mp3"},{"id":"v59","title":"打开宝箱·其一","text":"撞大运咯！","cat":"战斗","audio":"assets/voice/59.mp3"},{"id":"v60","title":"打开宝箱·其二","text":"让我看看，都有什么好东西。","cat":"战斗","audio":"assets/voice/60.mp3"},{"id":"v61","title":"打开宝箱·其三","text":"快埋进土里，等它长出好多宝箱！","cat":"战斗","audio":"assets/voice/61.mp3"},{"id":"v62","title":"生命值低·其一","text":"哎哟哎哟！","cat":"战斗","audio":"assets/voice/62.mp3"},{"id":"v63","title":"生命值低·其二","text":"噫——！","cat":"战斗","audio":"assets/voice/63.mp3"},{"id":"v64","title":"生命值低·其三","text":"糟糕！","cat":"战斗","audio":"assets/voice/64.mp3"},{"id":"v65","title":"同伴生命值低·其一","text":"悠着点！","cat":"战斗","audio":"assets/voice/65.mp3"},{"id":"v66","title":"同伴生命值低·其二","text":"放着我来！","cat":"战斗","audio":"assets/voice/66.mp3"},{"id":"v67","title":"倒下·其一","text":"到我了吗…","cat":"战斗","audio":"assets/voice/67.mp3"},{"id":"v68","title":"倒下·其二","text":"我记…仇…","cat":"战斗","audio":"assets/voice/68.mp3"},{"id":"v69","title":"倒下·其三","text":"呃啊——","cat":"战斗","audio":"assets/voice/69.mp3"},{"id":"v70","title":"重受击·其一","text":"干嘛呀！","cat":"战斗","audio":"assets/voice/70.mp3"},{"id":"v71","title":"加入队伍·其一","text":"哦？该我出马了？","cat":"战斗","audio":"assets/voice/71.mp3"},{"id":"v72","title":"加入队伍·其二","text":"你很有眼光嘛！","cat":"战斗","audio":"assets/voice/72.mp3"},{"id":"v73","title":"加入队伍·其三","text":"一波送走，全送走。","cat":"战斗","audio":"assets/voice/73.mp3"},{"id":"v74","title":"冲刺开始·其一","text":"嚯——！","cat":"战斗","audio":"assets/voice/74.mp3"},{"id":"v75","title":"冲刺开始·其二","text":"走~","cat":"战斗","audio":"assets/voice/75.mp3"},{"id":"v76","title":"冲刺开始·其三","text":"咻~","cat":"战斗","audio":"assets/voice/76.mp3"},{"id":"v77","title":"打开风之翼·其一","text":"顺风顺水~","cat":"战斗","audio":"assets/voice/77.mp3"}];
+var GALLERY = [{"src":"assets/img/g01.jpg","no":"01","alt":"胡桃图集 01"},{"src":"assets/img/g02.jpg","no":"02","alt":"胡桃图集 02"},{"src":"assets/img/g03.jpg","no":"03","alt":"胡桃图集 03"},{"src":"assets/img/g04.jpg","no":"04","alt":"胡桃图集 04"},{"src":"assets/img/g05.jpg","no":"05","alt":"胡桃图集 05"},{"src":"assets/img/g06.jpg","no":"06","alt":"胡桃图集 06"},{"src":"assets/img/g07.jpg","no":"07","alt":"胡桃图集 07"},{"src":"assets/img/g08.jpg","no":"08","alt":"胡桃图集 08"},{"src":"assets/img/g09.jpg","no":"09","alt":"胡桃图集 09"},{"src":"assets/img/g10.jpg","no":"10","alt":"胡桃图集 10"},{"src":"assets/img/g11.jpg","no":"11","alt":"胡桃图集 11"},{"src":"assets/img/g12.jpg","no":"12","alt":"胡桃图集 12"},{"src":"assets/img/g13.jpg","no":"13","alt":"胡桃图集 13"}];
+
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* ---------- 花瓣 ---------- */
+  (function () {
+    var box = $('.petals'); if (!box) return;
+    var html = '';
+    for (var i = 0; i < 9; i++) {
+      var left = 6 + i * 10.5 + (i % 3) * 2;
+      var dur = 11 + (i % 4) * 2.6;
+      var delay = -(i * 1.9);
+      var sc = 0.7 + (i % 3) * 0.3;
+      html += '<i style="left:' + left + '%;animation-duration:' + dur + 's;animation-delay:' + delay + 's;transform:scale(' + sc + ')"></i>';
+    }
+    box.innerHTML = html;
+  })();
+
+  /* ---------- 翻页卡片 ---------- */
+  function Deck(root, opts) {
+    this.root = root;
+    this.track = $('.deck__track', root);
+    this.viewport = $('.deck__viewport', root);
+    this.dots = $('.deck__dots', root);
+    this.count = $('.deck__count', root);
+    this.bar = $('.deck__bar i', root);
+    this.opts = opts || {};
+    this.i = 0;
+    var self = this;
+    $$('[data-dir]', root).forEach(function (b) {
+      b.addEventListener('click', function () { self.go(self.i + Number(b.getAttribute('data-dir'))); });
+    });
+    this.bindSwipe();
+    this.bindKeys();
+    window.addEventListener('resize', function () { self.render(); });
+  }
+  Deck.prototype.setSlides = function (htmlList) {
+    this.n = htmlList.length;
+    this.track.innerHTML = htmlList.map(function (h) { return '<div class="deck__slide">' + h + '</div>'; }).join('');
+    this.i = 0;
+    if (this.dots) {
+      this.dots.innerHTML = htmlList.map(function (_, k) {
+        return '<button aria-label="第 ' + (k + 1) + ' 则" data-k="' + k + '"></button>';
+      }).join('');
+      var self = this;
+      $$('button', this.dots).forEach(function (b) {
+        b.addEventListener('click', function () { self.go(Number(b.getAttribute('data-k'))); });
+      });
+    }
+    this.render();
+  };
+  Deck.prototype.go = function (n) {
+    if (!this.n) return;
+    var t = (n + this.n) % this.n;
+    if (t === this.i) return;
+    this.i = t;
+    this.render();
+    if (this.opts.onChange) this.opts.onChange(this.i);
+  };
+  Deck.prototype.render = function () {
+    this.track.style.transform = 'translateX(' + (-this.i * 100) + '%)';
+    var slide = this.track.children[this.i];
+    if (slide && this.viewport) this.viewport.style.height = slide.offsetHeight + 'px';
+    if (this.count) this.count.textContent = (this.i + 1) + ' / ' + this.n;
+    if (this.bar) this.bar.style.width = ((this.i + 1) / this.n * 100) + '%';
+    if (this.dots) {
+      $$('button', this.dots).forEach(function (b, k) { b.setAttribute('aria-current', k === this.i ? 'true' : 'false'); }, this);
+    }
+    if (this.opts.onRender) this.opts.onRender(this.i);
+  };
+  Deck.prototype.bindSwipe = function () {
+    var vp = $('.deck__viewport', this.root), self = this, x0 = 0, y0 = 0, lock = null, on = false;
+    vp.addEventListener('touchstart', function (e) {
+      var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; lock = null; on = true;
+    }, { passive: true });
+    vp.addEventListener('touchmove', function (e) {
+      if (!on) return;
+      var t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (lock === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (lock === 'x' && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    vp.addEventListener('touchend', function (e) {
+      if (!on) return; on = false;
+      if (lock !== 'x') return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 44) self.go(self.i + (dx < 0 ? 1 : -1));
+    });
+  };
+  Deck.prototype.bindKeys = function () {
+    var self = this;
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (document.getElementById('lb') && !document.getElementById('lb').hidden) return;
+      var r = self.root.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 80) return;
+      e.preventDefault();
+      self.go(self.i + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+  };
+
+  /* ---------- 故事 ---------- */
+  var storyDeck = new Deck($('[data-deck="story"]'));
+  storyDeck.setSlides(STORIES.map(function (s) {
+    var body = s.body.map(function (p) {
+      var cls = /^「/.test(p) ? ' class="say"' : '';
+      return '<p' + cls + '>' + esc(p) + '</p>';
+    }).join('');
+    var fig = s.img ? '<figure class="pcard__fig"><img src="' + s.img + '" alt="" loading="lazy"></figure>' : '';
+    return '<article class="pcard">' +
+      '<div class="pcard__seal">往生<br>堂</div>' +
+      '<header class="pcard__head"><span class="pcard__no">' + esc(s.no) + '</span>' +
+      '<h3 class="pcard__title">' + esc(s.title) + '</h3>' +
+      '<span class="pcard__meta">' + esc(s.meta) + '</span></header>' +
+      '<blockquote class="pcard__quote">' + esc(s.quote) + '</blockquote>' +
+      fig +
+      '<div class="pcard__body">' + body + '</div>' +
+      '<div class="pcard__foot"><span>左右滑动翻页</span><span>' + esc(s.tag) + '</span></div>' +
+      '</article>';
+  }));
+
+  function syncMore(card) {
+    var b = $('.pcard__body', card);
+    if (!b) return;
+    card.classList.toggle('has-more', b.scrollHeight - b.clientHeight - b.scrollTop > 12);
+  }
+  $$('.pcard', storyDeck.root).forEach(function (c) {
+    var b = $('.pcard__body', c);
+    b.addEventListener('scroll', function () { syncMore(c); }, { passive: true });
+    syncMore(c);
+  });
+  storyDeck.opts.onRender = function () {
+    $$('.pcard', storyDeck.root).forEach(syncMore);
+  };
+  storyDeck.render();
+
+  /* ---------- 台词 ---------- */
+  var audio = new Audio();
+  audio.preload = 'none';
+  var playingIdx = -1;
+  function stopAudio() {
+    try { audio.pause(); } catch (e) {}
+    audio.removeAttribute('src');
+    playingIdx = -1;
+    $$('.vcard.is-playing').forEach(function (c) { c.classList.remove('is-playing'); });
+    $$('.vbtn[data-state="playing"]').forEach(function (b) { b.setAttribute('data-state', 'idle'); });
+  }
+  audio.addEventListener('ended', stopAudio);
+
+  var CATS = ['全部', '问候', '闲聊', '天气', '关于自己', '关于我们', '关于同伴', '成长', '战斗'];
+  var curCat = '全部';
+  var list = VOICES.slice();
+  var voiceDeck = new Deck($('[data-deck="voice"]'), {
+    onChange: function () { stopAudio(); syncIdx(); },
+    onRender: function () { syncIdx(); }
+  });
+
+  function bars() {
+    var h = '';
+    for (var i = 0; i < 26; i++) {
+      var hgt = 20 + Math.round(Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)) * 62);
+      h += '<i style="height:' + hgt + '%;animation-delay:' + (-(i * 0.13) % 0.9).toFixed(2) + 's"></i>';
+    }
+    return '<div class="wave" aria-hidden="true">' + h + '</div>';
+  }
+  function slideHtml(v, k, total) {
+    var btn = v.audio
+      ? '<button class="vbtn" data-k="' + k + '" data-state="idle" aria-label="播放原声"><span class="vbtn__ico"></span></button>'
+      : '<button class="vbtn" disabled aria-label="未放置原声"><span class="vbtn__ico"></span></button>';
+    return '<article class="vcard">' +
+      '<div class="vcard__top"><img class="vcard__avatar" src="assets/img/avatar.jpg" alt="" loading="lazy">' +
+      '<div><p class="vcard__cat">' + esc(v.cat) + '</p><h3 class="vcard__title">' + esc(v.title) + '</h3></div></div>' +
+      '<p class="vcard__text"><span>' + esc(v.text) + '</span></p>' +
+      '<div class="vcard__foot">' + btn + bars() + '<span class="vcard__idx">' + (k + 1) + ' / ' + total + '</span></div>' +
+      '</article>';
+  }
+  function buildVoice() {
+    list = curCat === '全部' ? VOICES.slice() : VOICES.filter(function (v) { return v.cat === curCat; });
+    voiceDeck.setSlides(list.map(function (v, k) { return slideHtml(v, k, list.length); }));
+    $$('.vbtn[data-k]', voiceDeck.root).forEach(function (b) {
+      b.addEventListener('click', function () { togglePlay(Number(b.getAttribute('data-k'))); });
+    });
+    syncIdx();
+  }
+  function togglePlay(k) {
+    var v = list[k];
+    if (!v || !v.audio) return;
+    if (playingIdx === k) { stopAudio(); return; }
+    stopAudio();
+    var card = $$('.vcard', voiceDeck.root)[k];
+    var btn = $('.vbtn[data-k="' + k + '"]', voiceDeck.root);
+    playingIdx = k;
+    audio.src = v.audio;
+    var p = audio.play();
+    var ok = function () { card.classList.add('is-playing'); btn.setAttribute('data-state', 'playing'); };
+    if (p && p.then) p.then(ok).catch(function () { playingIdx = -1; });
+    else ok();
+  }
+  function syncIdx() {
+    var grid = $('#idxGrid');
+    if (!grid) return;
+    var v = list[voiceDeck.i];
+    $$('button', grid).forEach(function (b) {
+      b.setAttribute('aria-current', v && b.getAttribute('data-id') === v.id ? 'true' : 'false');
+    });
+  }
+
+  (function buildChips() {
+    var box = $('#chips');
+    box.innerHTML = CATS.map(function (c) {
+      var n = c === '全部' ? VOICES.length : VOICES.filter(function (v) { return v.cat === c; }).length;
+      return '<button class="chip" data-cat="' + c + '" aria-pressed="' + (c === curCat) + '">' + c + ' ' + n + '</button>';
+    }).join('');
+    $$('.chip', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        stopAudio();
+        curCat = b.getAttribute('data-cat');
+        $$('.chip', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        buildVoice();
+      });
+    });
+  })();
+
+  (function buildIndex() {
+    var grid = $('#idxGrid');
+    grid.innerHTML = VOICES.map(function (v) {
+      return '<button data-id="' + v.id + '"><b>' + esc(v.cat) + '</b>' + esc(v.title) + '</button>';
+    }).join('');
+    $$('button', grid).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-id');
+        if (curCat !== '全部') {
+          curCat = '全部';
+          $$('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-cat') === '全部' ? 'true' : 'false'); });
+          buildVoice();
+        }
+        var k = -1;
+        list.forEach(function (v, i) { if (v.id === id) k = i; });
+        if (k >= 0) voiceDeck.go(k);
+        var d = $('#idx'); if (d.open) d.open = false;
+        var r = $('[data-deck="voice"]').getBoundingClientRect();
+        window.scrollTo({ top: window.pageYOffset + r.top - 96, behavior: 'smooth' });
+      });
+    });
+  })();
+
+  buildVoice();
+  var vt = $('#voiceTotal'); if (vt) vt.textContent = VOICES.length;
+
+  /* ---------- 图册 + 灯箱 ---------- */
+  var gal = $('#gal');
+  gal.innerHTML = GALLERY.map(function (g, i) {
+    return '<figure class="gal__item" data-i="' + i + '" tabindex="0"><img src="' + g.src + '" alt="' + esc(g.alt) + '" loading="lazy"><figcaption>No.' + esc(g.no) + '</figcaption></figure>';
+  }).join('');
+  var lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), cur = 0;
+  function show(i) {
+    cur = (i + GALLERY.length) % GALLERY.length;
+    lbImg.style.opacity = '0';
+    setTimeout(function () {
+      lbImg.src = GALLERY[cur].src;
+      lbImg.alt = GALLERY[cur].alt;
+      lbCap.textContent = 'No.' + GALLERY[cur].no + ' · ' + (cur + 1) + ' / ' + GALLERY.length;
+      lbImg.style.opacity = '1';
+    }, 120);
+  }
+  function openLb(i) { show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
+  $$('.gal__item', gal).forEach(function (f) {
+    f.addEventListener('click', function () { openLb(Number(f.getAttribute('data-i'))); });
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter') openLb(Number(f.getAttribute('data-i'))); });
+  });
+  $('.lb__close', lb).addEventListener('click', closeLb);
+  $('.lb__btn--prev', lb).addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  $('.lb__btn--next', lb).addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  (function () {
+    var x0 = 0;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    });
+  })();
+
+  /* ---------- 进场 + 底部导航 ---------- */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.08 });
+  $$('.reveal').forEach(function (el) { io.observe(el); });
+
+  var bar = $('#tabbar');
+  var links = $$('a', bar);
+  var sections = links.map(function (a) { return $(a.getAttribute('href')); });
+  function onScroll() {
+    var y = window.pageYOffset;
+    bar.classList.toggle('is-on', y > window.innerHeight * 0.6);
+    var idx = -1;
+    sections.forEach(function (s, i) {
+      if (!s) return;
+      var r = s.getBoundingClientRect();
+      if (r.top <= window.innerHeight * 0.45) idx = i;
+    });
+    links.forEach(function (a, i) { a.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
